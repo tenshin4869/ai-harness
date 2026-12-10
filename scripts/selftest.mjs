@@ -43,6 +43,10 @@ t('stop-verify fails on failing command and skips when clean/active', () => {
   writeFileSync(join(proj, 'changed.txt'), 'x');
   assert(run(H('stop-verify.mjs'), [], hookIn({})).status === 2, 'should fail');
   assert(run(H('stop-verify.mjs'), [], hookIn({ stop_hook_active: true })).status === 0, 'should skip when active');
+  mkdirSync(join(proj, '.harness', 'tmp'), { recursive: true });
+  writeFileSync(join(proj, '.harness', 'tmp', 'verify-paused'), 'T2 未実装');
+  assert(run(H('stop-verify.mjs'), [], hookIn({})).status === 0, 'should skip when paused');
+  rmSync(join(proj, '.harness', 'tmp', 'verify-paused'));
   writeFileSync(join(proj, '.harness', 'config.json'), JSON.stringify({ verify: ['node -e "process.exit(0)"'] }));
   assert(run(H('stop-verify.mjs'), [], hookIn({})).status === 0, 'should pass');
 });
