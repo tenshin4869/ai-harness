@@ -1,0 +1,5 @@
+{
+  "verify": [],
+  "verifyTimeoutSec": 300,
+  "protectedPaths": []
+}

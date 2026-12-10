@@ -1,0 +1,10 @@
+# ~/.codex/config.toml の推奨値（ai-harness）
+# install.ps1 はこのファイルを自動では適用しません。既存の config.toml に必要な行だけ手で反映してください。
+
+# 既定：難度 A/B の実装は Sol / medium
+model = "gpt-6.2-sol"
+model_reasoning_effort = "medium"
+
+# 難度 C や昇格時は codex-implement スクリプトが
+#   -m gpt-6.2-astra -c model_reasoning_effort=high
+# を付けて呼び出します。モデル ID は `~/.codex/models_cache.json` か Codex の /model で確認してください。

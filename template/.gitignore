@@ -1,0 +1,3 @@
+.harness/tmp/
+.env
+.env.*

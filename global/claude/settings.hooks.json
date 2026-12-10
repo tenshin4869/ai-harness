@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "SessionStart": [
+      { "matcher": "startup|resume|clear|compact", "hooks": [ { "type": "command", "command": "node \"${HARNESS_DIR}/global/claude/hooks/session-start.mjs\"" } ] }
+    ],
+    "PreCompact": [
+      { "hooks": [ { "type": "command", "command": "node \"${HARNESS_DIR}/global/claude/hooks/pre-compact.mjs\"" } ] }
+    ],
+    "PreToolUse": [
+      { "matcher": "Edit|Write|MultiEdit|NotebookEdit", "hooks": [ { "type": "command", "command": "node \"${HARNESS_DIR}/global/claude/hooks/guard-paths.mjs\"" } ] }
+    ],
+    "Stop": [
+      { "hooks": [ { "type": "command", "command": "node \"${HARNESS_DIR}/global/claude/hooks/stop-verify.mjs\"", "timeout": 600 } ] }
+    ]
+  }
+}

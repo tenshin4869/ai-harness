@@ -1,0 +1,6 @@
+{
+  "permissions": {
+    "ask": ["Read(./archive/**)", "Read(./journal/**)"],
+    "deny": ["Read(./.env)", "Read(./.env.*)", "Read(./**/*.pem)", "Read(./**/*secret*)"]
+  }
+}
