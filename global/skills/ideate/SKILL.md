@@ -11,7 +11,7 @@ description: アイデア出し、研究テーマの発散、設計案の比較�
 1. `problem.md` を書く（またはユーザーと更新する）。中身は**目的・制約・評価基準だけ**。過去の案、却下した案、これまでの経緯は書かない。
 2. 2 つのモデルファミリーに、互いを見せずに案を出させる（並列に実行）：
    - Claude：`Agent` ツールで新しいサブエージェント（汎用、model: opus）を起動し、`problem.md` のパスだけを渡す。「根本的に異なる案を 5〜8 個。各案に狙い・リスク・最初の検証方法」と依頼する。
-   - Codex：`codex exec -s read-only -m gpt-6.2-astra --ephemeral -o .harness/tmp/ideas-codex.md "problem.md だけを読み、根本的に異なる案を 5〜8 個…"`
+   - Codex：`codex exec -s read-only -m gpt-6.3-astra --ephemeral -o .harness/tmp/ideas-codex.md "problem.md だけを読み、根本的に異なる案を 5〜8 個…"`
 3. 両方の案を `.harness/tmp/ideas-*.md` に集める。
 
 ## 2. 履歴と照合

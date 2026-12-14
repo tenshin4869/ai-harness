@@ -30,7 +30,7 @@ description: 機能追加・改修・バグ修正など 3 ステップ以上の�
 3. Codex に実装させる（長くかかるので Bash の background で実行）：
    `node ~/.agents/skills/codex-implement/scripts/codex-implement.mjs --brief docs/plans/<feature>/tasks/<n>/brief.md --class <A|B|C>`
 4. `task-reviewer` に brief・基準コミット・report.md を渡してレビューさせる（review.md）。
-5. 不合格なら：指摘を brief に追記して再実装（最大 2 回）→ 3 回目は `--class C`（Astra/high）→ それでも駄目なら**計画を書き直す**（ledger に理由）。
+5. 不合格なら：指摘を brief に追記して再実装（最大 2 回）→ 3 回目は 1 つ上のクラス（A なら `--class B`、B なら `--class C`）→ それでも駄目なら**計画を書き直す**（ledger に理由）。
 6. 合格したら、テストを自分で実行して確かめてからコミットする（コミットは Claude だけが行う）。
 
 ## ⑤ 最終レビュー
@@ -47,4 +47,4 @@ description: 機能追加・改修・バグ修正など 3 ステップ以上の�
 
 ## 使用量の目安
 - 本体の Opus は計画と判断に使い、探索とタスクレビューは sonnet のサブエージェントに任せる。
-- Codex は A/B を Sol、C だけ Astra。最初から Astra にしない。
+- Codex は A を Sol、B と C を Astra（B は medium、C は high）。小さく明確な作業まで Astra にしない（使用量を難所に残す）。

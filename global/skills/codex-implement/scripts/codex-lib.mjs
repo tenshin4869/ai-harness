@@ -2,12 +2,12 @@
 import { spawn } from 'node:child_process';
 
 export const MODELS = {
-  // Difficulty class -> [model, reasoning effort]. Change here only.
+  // Difficulty class -> [model, reasoning effort]. Change here only (D-005, GPT-6.3 generation).
   A: ['gpt-6.2-sol', 'low'],
-  B: ['gpt-6.2-sol', 'medium'],
-  C: ['gpt-6.2-astra', 'high'],
-  review: ['gpt-6.2-sol', 'medium'],
-  'review-deep': ['gpt-6.2-astra', 'high'],
+  B: ['gpt-6.3-astra', 'medium'],
+  C: ['gpt-6.3-astra', 'high'],
+  review: ['gpt-6.3-astra', 'medium'],
+  'review-deep': ['gpt-6.3-astra', 'high'],
 };
 
 // On Windows the desktop app may set [windows] sandbox = "elevated", which times out when the CLI is

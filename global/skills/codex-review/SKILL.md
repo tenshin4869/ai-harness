@@ -13,7 +13,7 @@ node ~/.agents/skills/codex-review/scripts/codex-review.mjs --base <ref> --lens 
 ```
 
 - 観点（lens）：adversarial / feasibility / correctness / security / spec / research。複数指定すると並列に実行する。
-- 既定は Sol/medium。`--deep` で Astra/high（難度 C、投稿前、重要なセキュリティ変更のみ）。
+- 既定は Astra/medium。`--deep` で Astra/high（難度 C、投稿前、重要なセキュリティ変更のみ）。
 - 結果は `.harness/tmp/reviews/*.md`。Codex には自分のメモや過去の議論を渡さない（独立性を保つ）。
 - 指摘の採否は Claude が決め、ledger に Ruling として記録する。複数の観点が同じ問題を指摘したら重大度を上げる。
 

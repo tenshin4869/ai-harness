@@ -1,9 +1,9 @@
 ---
 id: D-002
-status: active
+status: superseded
 date: 2026-12-10
 supersedes: []
-superseded_by: null
+superseded_by: D-005
 ---
 
 # D-002 モデル方針：工程と難度で選ぶ

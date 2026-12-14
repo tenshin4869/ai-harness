@@ -3,7 +3,7 @@
 Claude Code を司令塔・レビュアーに、OpenAI Codex を実装者にした、開発と研究のためのハーネス（エージェント運用一式）です。
 
 - **Claude（Opus 5.5 / Sonnet 5.5）**：仕様、計画、判断、レビュー、テストの実行
-- **Codex（GPT-6.2 Sol / Astra）**：実装、計画への敵対的レビュー
+- **Codex（GPT-6.2 Sol / GPT-6.3 Astra）**：実装、計画への敵対的レビュー
 - **ChatGPT（GPT Image）**：概念図などの画像生成
 - **Gemini 4 Neon**：既定では使わない。投稿前などの第 3 レビュアー、使用量が尽きたときの予備
 

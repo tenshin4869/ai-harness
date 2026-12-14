@@ -79,7 +79,7 @@ t('codex-implement --dry-run builds args', () => {
   const r = run(S('codex-implement', 'scripts', 'codex-implement.mjs'), ['--brief', 'docs/plans/f/tasks/1/brief.md', '--class', 'C', '--cd', proj, '--dry-run']);
   assert(r.status === 0, r.stderr);
   const j = JSON.parse(r.stdout);
-  assert(j.args.includes('gpt-6.2-astra') && j.args.includes('workspace-write'), JSON.stringify(j.args));
+  assert(j.args.includes('gpt-6.3-astra') && j.args.includes('model_reasoning_effort=high') && j.args.includes('workspace-write'), JSON.stringify(j.args));
 });
 t('codex-review --dry-run', () => {
   const r = run(S('codex-review', 'scripts', 'codex-review.mjs'), ['--target', 'AGENTS.md', '--lens', 'adversarial,feasibility', '--cd', proj, '--dry-run']);

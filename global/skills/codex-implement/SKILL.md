@@ -9,7 +9,7 @@ description: タスクの brief を Codex に渡して実装させるときに�
 node ~/.agents/skills/codex-implement/scripts/codex-implement.mjs --brief <brief.md> --class <A|B|C> [--report <report.md>] [--cd <repo>] [--dry-run]
 ```
 
-- 難度クラスとモデル：A = Sol/low、B = Sol/medium、C = Astra/high（`scripts/codex-lib.mjs` の `MODELS` で一元管理）。
+- 難度クラスとモデル：A = Sol/low、B = Astra/medium、C = Astra/high（`scripts/codex-lib.mjs` の `MODELS` で一元管理）。
 - サンドボックスは workspace-write。Codex は brief の範囲だけを変更し、コミットしない（`~/.codex/AGENTS.md`）。
 - 実装は数分〜数十分かかるので、Bash の `run_in_background` で実行し、完了通知を待つ。
 - 終わったら report.md を読むが、**報告は信じず** `task-reviewer` と自分のテスト実行で確かめる。

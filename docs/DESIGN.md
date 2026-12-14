@@ -1,7 +1,7 @@
 # ハーネス設計書：Claude 司令塔 × Codex 実装（開発・研究用）
 
 版：v0.2（2026-12-10、9〜11 章を追加）／状態：**レビュー待ち（未構築）**
-前提：Claude は Opus 5.5 / Sonnet 5.5 / Haiku 5.5（Fable なし）。ChatGPT は Codex（GPT-6.2 Sol / Astra）と GPT Image。Gemini は 4 Neon が利用可（Carbon は不可）。Windows 11。
+前提：Claude は Opus 5.5 / Sonnet 5.5 / Haiku 5.5（Fable なし）。ChatGPT は Codex（GPT-6.2 Sol / GPT-6.3 Astra）と GPT Image。Gemini は 4 Neon が利用可（Carbon は不可）。Windows 11。
 根拠ノート：`research_notes/Claude ChatGPT連携ハーネス設計/`、`research_notes/ハーネスのエージェントとチーム設計/`
 
 ---
@@ -37,11 +37,13 @@ argand（Claude 計画・Codex 実装の実例）にならい、計画の段階�
 
 | クラス | 例 | Codex（実装） | Claude（レビュー） |
 |---|---|---|---|
-| A：小さく明確 | 関数追加、テスト追加、設定変更 | Sol / low〜medium | Sonnet の task-reviewer |
-| B：通常 | 機能 1 つ、複数ファイルの変更 | Sol / medium | Sonnet の task-reviewer、最後に Opus が全体レビュー |
+| A：小さく明確 | 関数追加、テスト追加、設定変更 | Sol / low | Sonnet の task-reviewer |
+| B：通常 | 機能 1 つ、複数ファイルの変更 | **Astra / medium** | Sonnet の task-reviewer、最後に Opus が全体レビュー |
 | C：難所 | 設計変更、並行処理、セキュリティ、性能、研究の核心部分 | **Astra / high** | Opus が直接レビュー。計画にも Codex の敵対的レビュー |
 
-失敗時の昇格：同じ実装者で最大 2 回やり直し → 3 回目は Astra / high の新しい実装者 → それでも駄目なら**計画を書き直す**（superpowers、argand）。
+失敗時の昇格：同じ実装者で最大 2 回やり直し → 3 回目は 1 つ上のクラス（A → B、B → C）の新しい実装者 → それでも駄目なら**計画を書き直す**（superpowers、argand）。
+
+GPT-6.3 世代での見直し（D-005、2026-12）：GPT-6.3 Astra は Plus/Pro/Business での使用量が 6.2 Astra の約 3 倍になった。そのため、開発の大半を占める B と計画レビューを Astra / medium に移し、やり直しとレビューの往復を減らす。A は Sol で十分で、使用量の上限に当たって C が止まるのを避けるため Sol に残す。6.3 世代の Sol はまだない（2026-12-14 時点）。Codex の Persistent mode（1 つの依頼に数時間以上かける）は既定にしない。Windows のサンドボックスで Codex がテストを実行できない問題を解決してから、C のタスクで試す。
 
 ### 1.4 Gemini 4 Neon の扱い：**既定では使わない（任意の第 3 レビュアー）**
 
@@ -102,7 +104,7 @@ Agent Teams（実験的機能）は使いません。再開できず、ヘッド
   │   → docs/plans/<feature>/plan.md
   │     各タスク：入力・出力・受け入れ条件・対象ファイル・難度クラス A/B/C
   ▼
-③ 計画レビュー（Codex /codex:adversarial-review、Sol。C は Astra）
+③ 計画レビュー（Codex /codex:adversarial-review、Astra / medium。C は Astra / high）
   │   Opus が指摘の採否を Ruling として ledger.md に記録
   ▼
 ④ タスクごとのループ（直列。実装者は並列にしない）
@@ -110,7 +112,7 @@ Agent Teams（実験的機能）は使いません。再開できず、ヘッド
   │   → codex-implement：brief.md だけを渡す（計画全体は渡さない）
   │       Codex は worktree で実装・テスト → report.md
   │   → task-reviewer（Sonnet）：仕様適合 / 品質の 2 判定
-  │   → 不合格なら修正（最大 2 回）→ 3 回目は Astra → なお駄目なら計画を書き直す
+  │   → 不合格なら修正（最大 2 回）→ 3 回目は 1 つ上のクラス → なお駄目なら計画を書き直す
   ▼
 ⑤ 最終レビュー（final-reviewer = Opus、該当時 security-reviewer）
   │   指摘はまとめて 1 回で修正（Codex）
@@ -190,7 +192,7 @@ claude-scholar の 7 段階と ARIS（Claude が実行、GPT がレビュー）�
 │   └─ session-handoff\          # 成功・失敗・未着手を記録（ECC から移植）
 └─ .codex\
     ├─ AGENTS.md                 # 実装者としての規則（brief 以外を触らない等）
-    └─ config.toml               # 既定 Sol/medium、プロファイル astra-high
+    └─ config.toml               # 既定 Astra/medium（A は Sol/low、C は Astra/high）
 
 <project>\
 ├─ AGENTS.md                     # 正本。100〜200 行の目次
@@ -213,7 +215,7 @@ claude-scholar の 7 段階と ARIS（Claude が実行、GPT がレビュー）�
 
 ## 8. 未確認事項（構築時に実機で確かめる）
 
-- Codex の正確なモデル ID（`gpt-6.2-sol` 等）と、Plus/Pro での使用量。
+- Codex の Plus/Pro での使用量（モデル ID は 2026-12-14 に実機で確認済み：`gpt-6.2-sol`、`gpt-6.3-astra`。6.3 は CLI 0.177 以上が必要）。
 - `codex-plugin-cc` の最終更新が 2026-07 で、最新 Codex と動くか。
 - Codex と Gemini CLI がジャンクション越しに `.agents/skills` を読めるか。
 - Gemini 4 Neon の公式価格とコンテキスト長（集計サイトの値のみ）。
